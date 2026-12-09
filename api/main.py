@@ -68,9 +68,11 @@ app.add_middleware(
 
 
 def _sanitize_validation_value(value: Any) -> Any:
-    """Recursively convert non-finite floats or non-JSON objects for 422 responses."""
+    """Recursively convert non-finite floats, bytes, or exceptions for 422 responses."""
     if isinstance(value, float) and not math.isfinite(value):
         return str(value)
+    if isinstance(value, (bytes, bytearray)):
+        return bytes(value).decode("utf-8", errors="replace")
     if isinstance(value, dict):
         return {k: _sanitize_validation_value(v) for k, v in value.items()}
     if isinstance(value, (list, tuple)):

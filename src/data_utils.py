@@ -116,7 +116,14 @@ def clean_data(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
     before_target_drop = len(cleaned)
     cleaned = cleaned.dropna(subset=[TARGET_COLUMN]).copy()
     missing_target_dropped = before_target_drop - len(cleaned)
-    cleaned[TARGET_COLUMN] = cleaned[TARGET_COLUMN].astype(int)
+    target_vals = pd.to_numeric(cleaned[TARGET_COLUMN], errors="coerce")
+    invalid_targets = target_vals.isna() | ~target_vals.isin([0, 1])
+    if invalid_targets.any():
+        bad_values = sorted(cleaned.loc[invalid_targets, TARGET_COLUMN].unique().tolist())
+        raise ValueError(
+            f"Target column '{TARGET_COLUMN}' must contain only binary 0/1 values; got {bad_values}"
+        )
+    cleaned[TARGET_COLUMN] = target_vals.astype(int)
 
     before_dedup = len(cleaned)
     cleaned = cleaned.drop_duplicates().copy()

@@ -97,6 +97,17 @@ def test_predict_non_finite_json_returns_422() -> None:
     assert resp.status_code == 422
 
 
+def test_predict_non_json_content_type_returns_422() -> None:
+    """Non-JSON payloads retaining bytes in validation errors must return HTTP 422."""
+    with TestClient(app) as client:
+        resp = client.post(
+            "/predict",
+            content=b"{}",
+            headers={"Content-Type": "text/plain"},
+        )
+    assert resp.status_code == 422
+
+
 def test_predict_batch_endpoint_and_limit() -> None:
     """POST /predict-batch predicts up to 100 samples and rejects > 100."""
     _skip_if_model_missing()

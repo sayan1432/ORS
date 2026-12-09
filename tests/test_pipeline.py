@@ -56,6 +56,14 @@ def test_clean_data_no_imputation_and_removes_duplicates() -> None:
     assert cleaned[TARGET_COLUMN].dtype == int
 
 
+def test_clean_data_rejects_non_binary_target() -> None:
+    """clean_data must raise ValueError on fractional or non-binary target labels."""
+    df = _make_synthetic_water_df(n_rows=20)
+    df.loc[0, TARGET_COLUMN] = 0.5
+    with pytest.raises(ValueError, match="binary 0/1"):
+        clean_data(df)
+
+
 def test_split_data_stratified_and_no_overlap() -> None:
     """split_data must produce disjoint indices with matching class proportions."""
     df = _make_synthetic_water_df(n_rows=100)

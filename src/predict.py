@@ -107,6 +107,13 @@ def _format_result(title: str, result: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _parse_optional_float(raw: str) -> float | None:
+    """Parse a CLI float argument, accepting 'none' or 'null' as None."""
+    if raw.strip().lower() in {"none", "null", "nan"}:
+        return None
+    return float(raw)
+
+
 def parse_args() -> argparse.Namespace:
     """Parse CLI arguments for single-sample prediction or --demo."""
     parser = argparse.ArgumentParser(
@@ -127,7 +134,7 @@ def parse_args() -> argparse.Namespace:
         parser.add_argument(
             f"--{col}",
             dest=col,
-            type=float,
+            type=_parse_optional_float,
             default=None,
             help=f"Measurement value for {col} (omit or pass None to impute).",
         )

@@ -11,8 +11,8 @@ See: .planning/PROJECT.md (updated 2026-12-09)
 
 Phase: 8 of 8 (FastAPI Backend)
 Plan: 1 of 1 in current phase
-Status: Phase 8 verified (awaiting CodeRabbit review & local commit, then Final Acceptance Gate)
-Last activity: 2026-12-09 — Completed Phase 8 (FastAPI service, tests/test_api.py, README API docs)
+Status: All 9 phases (0–8) verified (17/17 checks, 17 pytest passed); ready for git push guide
+Last activity: 2026-12-09 — Verified and committed final CodeRabbit fixes and regenerated artifacts
 
 Progress: [██████████] 100%
 
