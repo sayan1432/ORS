@@ -15,7 +15,7 @@
 - [x] **REQ-03**: `src/pipelines.py` with LR/DT/RF leakage-safe pipelines, param grids, baseline CV, and `GridSearchCV` (`scoring="f1"`, 5-fold stratified CV)
 
 ### Phase 4 — Evaluation & Feature Importance
-- [ ] **REQ-04**: `src/evaluate.py` generating `reports/model_comparison.csv` (+ `DummyClassifier`), `reports/metrics.json`, `reports/feature_importance.csv`, confusion matrices, ROC curves, and permutation importance
+- [x] **REQ-04**: `src/evaluate.py` generating `reports/model_comparison.csv` (+ `DummyClassifier`), `reports/metrics.json`, `reports/feature_importance.csv`, confusion matrices, ROC curves, and permutation importance
 
 ### Phase 5 — Train Script, Sample Prediction, Saved Models
 - [ ] **REQ-05**: `src/train.py` and `src/predict.py` saving `models/*.joblib` and `models/model_metadata.json`, CLI `--demo` with disclaimer and missing-value handling
@@ -34,7 +34,7 @@
 | REQ-01 | Phase 1 | Complete |
 | REQ-02 | Phase 2 | Complete |
 | REQ-03 | Phase 3 | Complete |
-| REQ-04 | Phase 4 | Pending |
+| REQ-04 | Phase 4 | Complete |
 | REQ-05 | Phase 5 | Pending |
 | REQ-06 | Phase 6 | Pending |
 | REQ-07 | Phase 7 | Pending |

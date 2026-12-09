@@ -10,7 +10,7 @@ End-to-end, leakage-safe binary classification pipeline for Kaggle's Water Potab
 - [x] **Phase 1: Data Loading, Inspection, Cleaning** - `src/config.py`, `src/data_utils.py` (no imputation), `data/README.md`
 - [x] **Phase 2: Visualization** - `src/plots.py` producing 6 EDA figures in `reports/figures/`
 - [x] **Phase 3: Pipelines, CV, Tuning** - `src/pipelines.py` with LR/DT/RF leakage-safe pipelines and 5-fold stratified F1 `GridSearchCV`
-- [ ] **Phase 4: Evaluation and Feature Importance** - `src/evaluate.py` producing metrics, comparison table with dummy baseline, plots, and importances
+- [x] **Phase 4: Evaluation and Feature Importance** - `src/evaluate.py` producing metrics, comparison table with dummy baseline, plots, and importances
 - [ ] **Phase 5: Train Script, Sample Prediction, Saved Models** - `src/train.py`, `src/predict.py`, saved `models/*.joblib` and `models/model_metadata.json`
 - [ ] **Phase 6: Notebook** - `src/build_notebook.py` building and executing `notebooks/water_potability_analysis.ipynb`
 - [ ] **Phase 7: Tests, README, Final Gate** - `tests/test_pipeline.py`, `README.md`, fresh-run test, and Final Acceptance Gate
@@ -77,7 +77,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 04-01: Implement `src/evaluate.py` and evaluation plot helpers
+- [x] 04-01: Implement `src/evaluate.py` and evaluation plot helpers
 
 ### Phase 5: Train Script, Sample Prediction, Saved Models
 **Goal**: Provide end-to-end `src/train.py` and `src/predict.py` CLI (`--demo` + missing-value handling + disclaimer) saving serialized pipelines and metadata.
@@ -125,7 +125,7 @@ Plans:
 | 1. Data Loading, Inspection, Cleaning | 1/1 | Complete | 2026-12-09 |
 | 2. Visualization | 1/1 | Complete | 2026-12-09 |
 | 3. Pipelines, CV, Tuning | 1/1 | Complete | 2026-12-09 |
-| 4. Evaluation and Feature Importance | 0/1 | Ready to plan | - |
-| 5. Train Script, Sample Prediction, Saved Models | 0/1 | Not started | - |
+| 4. Evaluation and Feature Importance | 1/1 | Complete | 2026-12-09 |
+| 5. Train Script, Sample Prediction, Saved Models | 0/1 | Ready to plan | - |
 | 6. Notebook | 0/1 | Not started | - |
 | 7. Tests, README, Final Gate | 0/1 | Not started | - |

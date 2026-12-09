@@ -1,0 +1,204 @@
+{
+  "best_model": "random_forest",
+  "best_cv_f1": 0.553979,
+  "selection_criterion": "5-fold stratified CV F1 (potable class=1) on training set",
+  "random_state": 42,
+  "train_rows": 2620,
+  "test_rows": 656,
+  "baseline_cv": {
+    "logistic_regression": {
+      "cv_f1": 0.415525,
+      "cv_f1_std": 0.028335,
+      "cv_accuracy": 0.494656,
+      "cv_roc_auc": 0.476758,
+      "train_f1": 0.448639
+    },
+    "decision_tree": {
+      "cv_f1": 0.487881,
+      "cv_f1_std": 0.012396,
+      "cv_accuracy": 0.596183,
+      "cv_roc_auc": 0.577606,
+      "train_f1": 1.0
+    },
+    "random_forest": {
+      "cv_f1": 0.534036,
+      "cv_f1_std": 0.019512,
+      "cv_accuracy": 0.666412,
+      "cv_roc_auc": 0.688567,
+      "train_f1": 1.0
+    }
+  },
+  "tuned_cv": {
+    "logistic_regression": {
+      "cv_f1": 0.417911,
+      "cv_f1_std": 0.029995,
+      "train_f1": 0.446593,
+      "best_params": {
+        "model__C": 0.01
+      }
+    },
+    "decision_tree": {
+      "cv_f1": 0.534818,
+      "cv_f1_std": 0.037702,
+      "train_f1": 0.761476,
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 10
+      }
+    },
+    "random_forest": {
+      "cv_f1": 0.553979,
+      "cv_f1_std": 0.032417,
+      "train_f1": 0.994163,
+      "best_params": {
+        "model__max_depth": 20,
+        "model__min_samples_leaf": 3,
+        "model__n_estimators": 400
+      }
+    }
+  },
+  "test_metrics": {
+    "logistic_regression": {
+      "accuracy": 0.530488,
+      "precision": 0.421687,
+      "recall": 0.546875,
+      "f1": 0.47619,
+      "roc_auc": 0.548789,
+      "confusion_matrix": [
+        [
+          208,
+          192
+        ],
+        [
+          116,
+          140
+        ]
+      ]
+    },
+    "decision_tree": {
+      "accuracy": 0.60061,
+      "precision": 0.490132,
+      "recall": 0.582031,
+      "f1": 0.532143,
+      "roc_auc": 0.629746,
+      "confusion_matrix": [
+        [
+          245,
+          155
+        ],
+        [
+          107,
+          149
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 0.653963,
+      "precision": 0.568075,
+      "recall": 0.472656,
+      "f1": 0.515991,
+      "roc_auc": 0.662998,
+      "confusion_matrix": [
+        [
+          308,
+          92
+        ],
+        [
+          135,
+          121
+        ]
+      ]
+    },
+    "dummy_most_frequent": {
+      "accuracy": 0.609756,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "confusion_matrix": [
+        [
+          400,
+          0
+        ],
+        [
+          256,
+          0
+        ]
+      ]
+    }
+  },
+  "best_model_test_metrics": {
+    "accuracy": 0.653963,
+    "precision": 0.568075,
+    "recall": 0.472656,
+    "f1": 0.515991,
+    "roc_auc": 0.662998,
+    "confusion_matrix": [
+      [
+        308,
+        92
+      ],
+      [
+        135,
+        121
+      ]
+    ]
+  },
+  "comparison_table": [
+    {
+      "model": "logistic_regression",
+      "cv_f1": 0.417911,
+      "train_f1": 0.446593,
+      "test_accuracy": 0.530488,
+      "test_precision": 0.421687,
+      "test_recall": 0.546875,
+      "test_f1": 0.47619,
+      "test_roc_auc": 0.548789
+    },
+    {
+      "model": "decision_tree",
+      "cv_f1": 0.534818,
+      "train_f1": 0.761476,
+      "test_accuracy": 0.60061,
+      "test_precision": 0.490132,
+      "test_recall": 0.582031,
+      "test_f1": 0.532143,
+      "test_roc_auc": 0.629746
+    },
+    {
+      "model": "random_forest",
+      "cv_f1": 0.553979,
+      "train_f1": 0.994163,
+      "test_accuracy": 0.653963,
+      "test_precision": 0.568075,
+      "test_recall": 0.472656,
+      "test_f1": 0.515991,
+      "test_roc_auc": 0.662998
+    },
+    {
+      "model": "dummy_most_frequent",
+      "cv_f1": 0.0,
+      "train_f1": 0.0,
+      "test_accuracy": 0.609756,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_roc_auc": 0.5
+    }
+  ],
+  "top_features_rf": [
+    "ph",
+    "Sulfate",
+    "Hardness",
+    "Chloramines",
+    "Solids"
+  ],
+  "top_features_permutation": [
+    "Sulfate",
+    "ph",
+    "Solids",
+    "Hardness",
+    "Chloramines"
+  ],
+  "disclaimer": "Disclaimer: This is an educational model and NOT a substitute for official laboratory water testing."
+}

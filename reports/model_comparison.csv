@@ -1,0 +1,5 @@
+model,cv_f1,train_f1,test_accuracy,test_precision,test_recall,test_f1,test_roc_auc
+logistic_regression,0.417911,0.446593,0.530488,0.421687,0.546875,0.47619,0.548789
+decision_tree,0.534818,0.761476,0.60061,0.490132,0.582031,0.532143,0.629746
+random_forest,0.553979,0.994163,0.653963,0.568075,0.472656,0.515991,0.662998
+dummy_most_frequent,0.0,0.0,0.609756,0.0,0.0,0.0,0.5

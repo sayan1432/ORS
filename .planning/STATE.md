@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-12-09)
 
 **Core value:** Zero data leakage, full reproducibility (`RANDOM_STATE = 42`), honest reporting of modest (~60–70%) real-world accuracy, and automated verification at every phase via `scripts/verify_all.py`.
-**Current focus:** Phase 4: Evaluation and Feature Importance
+**Current focus:** Phase 5: Train Script, Sample Prediction, Saved Models
 
 ## Current Position
 
-Phase: 4 of 7 (Evaluation and Feature Importance)
+Phase: 5 of 7 (Train Script, Sample Prediction, Saved Models)
 Plan: 0 of 1 in current phase
-Status: Ready to plan Phase 4
-Last activity: 2026-12-09 — Completed Phase 3 (leakage-safe pipelines and GridSearchCV tuning)
+Status: Ready to plan Phase 5
+Last activity: 2026-12-09 — Completed Phase 4 (evaluation reports, metrics.json, importance plots)
 
-Progress: [████░░░░░░] 50%
+Progress: [█████░░░░░] 62%
 
 ## Accumulated Context
 

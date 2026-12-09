@@ -279,6 +279,159 @@ def generate_all_eda_plots(
     ]
 
 
+def plot_confusion_matrices(
+    confusion_matrices: dict[str, np.ndarray],
+    output_dir: Path | None = None,
+) -> Path:
+    """Plot side-by-side confusion matrix heatmaps labelled Non-potable/Potable."""
+    out_dir = _ensure_output_dir(output_dir)
+    out_path = out_dir / "confusion_matrices.png"
+
+    names = list(confusion_matrices.keys())
+    fig, axes = plt.subplots(1, len(names), figsize=(5 * len(names), 4.5))
+    if len(names) == 1:
+        axes = [axes]
+
+    labels = ["Non-potable", "Potable"]
+    try:
+        for ax, name in zip(axes, names):
+            cm = np.asarray(confusion_matrices[name], dtype=int)
+            sns.heatmap(
+                cm,
+                annot=True,
+                fmt="d",
+                cmap="Blues",
+                cbar=False,
+                xticklabels=labels,
+                yticklabels=labels,
+                ax=ax,
+            )
+            ax.set_title(name.replace("_", " ").title(), fontsize=12)
+            ax.set_xlabel("Predicted Label", fontsize=10)
+            ax.set_ylabel("True Label", fontsize=10)
+        fig.suptitle("Test Set Confusion Matrices", fontsize=14, y=1.02)
+        fig.tight_layout()
+        fig.savefig(out_path, dpi=DPI, bbox_inches="tight")
+    finally:
+        plt.close(fig)
+    return out_path
+
+
+def plot_roc_curves(
+    roc_data: dict[str, dict[str, object]],
+    output_dir: Path | None = None,
+) -> Path:
+    """Plot test-set ROC curves with AUC scores for all tuned models."""
+    out_dir = _ensure_output_dir(output_dir)
+    out_path = out_dir / "roc_curves.png"
+
+    fig, ax = plt.subplots(figsize=(7.5, 6))
+    try:
+        for name, item in roc_data.items():
+            fpr = item["fpr"]
+            tpr = item["tpr"]
+            auc_val = float(item["auc"])
+            label = f"{name.replace('_', ' ').title()} (AUC = {auc_val:.3f})"
+            ax.plot(fpr, tpr, linewidth=2, label=label)
+
+        ax.plot(
+            [0.0, 1.0],
+            [0.0, 1.0],
+            linestyle="--",
+            color="gray",
+            linewidth=1.2,
+            label="Random Chance (AUC = 0.500)",
+        )
+        ax.set_title("Test Set ROC Curves", fontsize=13, pad=12)
+        ax.set_xlabel("False Positive Rate", fontsize=11)
+        ax.set_ylabel("True Positive Rate", fontsize=11)
+        ax.set_xlim(0.0, 1.0)
+        ax.set_ylim(0.0, 1.02)
+        ax.legend(loc="lower right", fontsize=9)
+        ax.grid(linestyle="--", alpha=0.4)
+        fig.tight_layout()
+        fig.savefig(out_path, dpi=DPI)
+    finally:
+        plt.close(fig)
+    return out_path
+
+
+def plot_feature_importances(
+    importance_df: pd.DataFrame,
+    best_model_name: str,
+    output_dir: Path | None = None,
+) -> tuple[Path, Path]:
+    """Save bar charts for tree feature importances and best-model permutation F1."""
+    out_dir = _ensure_output_dir(output_dir)
+    tree_path = out_dir / "tree_feature_importance.png"
+    perm_path = out_dir / "permutation_importance.png"
+
+    df_tree = importance_df.sort_values("random_forest_importance", ascending=True)
+    y_pos = np.arange(len(df_tree))
+    height = 0.36
+
+    fig, ax = plt.subplots(figsize=(9, 6))
+    try:
+        ax.barh(
+            y_pos - height / 2,
+            df_tree["decision_tree_importance"].values,
+            height=height,
+            label="Decision Tree",
+            color="#DD8452",
+            edgecolor="black",
+        )
+        ax.barh(
+            y_pos + height / 2,
+            df_tree["random_forest_importance"].values,
+            height=height,
+            label="Random Forest",
+            color="#55A868",
+            edgecolor="black",
+        )
+        ax.set_yticks(y_pos)
+        ax.set_yticklabels(df_tree["feature"], fontsize=10)
+        ax.set_xlabel("Gini Feature Importance", fontsize=11)
+        ax.set_title(
+            "Tree-Based Feature Importance (Decision Tree vs Random Forest)",
+            fontsize=13,
+            pad=12,
+        )
+        ax.legend(loc="lower right")
+        ax.grid(axis="x", linestyle="--", alpha=0.4)
+        fig.tight_layout()
+        fig.savefig(tree_path, dpi=DPI)
+    finally:
+        plt.close(fig)
+
+    df_perm = importance_df.sort_values(
+        "best_model_permutation_f1_mean", ascending=True
+    )
+    fig2, ax2 = plt.subplots(figsize=(9, 6))
+    try:
+        ax2.barh(
+            df_perm["feature"],
+            df_perm["best_model_permutation_f1_mean"].values,
+            xerr=df_perm["best_model_permutation_f1_std"].values,
+            color="#4C72B0",
+            edgecolor="black",
+            capsize=3,
+        )
+        ax2.axvline(0.0, color="black", linewidth=0.9, linestyle="--")
+        ax2.set_xlabel("Mean F1 Drop on Permutation (Test Set)", fontsize=11)
+        ax2.set_title(
+            f"Permutation Importance ({best_model_name.replace('_', ' ').title()}, n_repeats=10)",
+            fontsize=13,
+            pad=12,
+        )
+        ax2.grid(axis="x", linestyle="--", alpha=0.4)
+        fig2.tight_layout()
+        fig2.savefig(perm_path, dpi=DPI)
+    finally:
+        plt.close(fig2)
+
+    return tree_path, perm_path
+
+
 if __name__ == "__main__":
     from src.data_utils import clean_data, load_data
 
