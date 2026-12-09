@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-12-09)
 
 **Core value:** Zero data leakage, full reproducibility (`RANDOM_STATE = 42`), honest reporting of modest (~60–70%) real-world accuracy, and automated verification at every phase via `scripts/verify_all.py`.
-**Current focus:** Phase 6: Notebook
+**Current focus:** Phase 8: FastAPI Backend
 
 ## Current Position
 
-Phase: 6 of 7 (Notebook)
+Phase: 8 of 8 (FastAPI Backend)
 Plan: 0 of 1 in current phase
-Status: Ready to plan Phase 6
-Last activity: 2026-12-09 — Completed Phase 5 (train.py, predict.py, saved joblib models)
+Status: Ready to plan Phase 8 (awaiting Phase 7 git handoff)
+Last activity: 2026-12-09 — Completed Phase 7 (tests/test_pipeline.py & programmatic README.md)
 
-Progress: [██████░░░░] 75%
+Progress: [█████████░] 89%
 
 ## Accumulated Context
 

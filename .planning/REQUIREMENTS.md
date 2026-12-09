@@ -21,10 +21,13 @@
 - [x] **REQ-05**: `src/train.py` and `src/predict.py` saving `models/*.joblib` and `models/model_metadata.json`, CLI `--demo` with disclaimer and missing-value handling
 
 ### Phase 6 — Notebook
-- [ ] **REQ-06**: `src/build_notebook.py` building and executing `notebooks/water_potability_analysis.ipynb` with 15+ markdown sections, zero errors, dynamic f-strings, limitations, references
+- [x] **REQ-06**: `src/build_notebook.py` building and executing `notebooks/water_potability_analysis.ipynb` with 15+ markdown sections, zero errors, dynamic f-strings, limitations, references
 
 ### Phase 7 — Tests, README, Final Acceptance Gate
-- [ ] **REQ-07**: `tests/test_pipeline.py` (synthetic DataFrames), `README.md` with programmatic metrics, fresh-run reproducibility check, and clean git history
+- [x] **REQ-07**: `tests/test_pipeline.py` (synthetic DataFrames), `README.md` with programmatic metrics, fresh-run reproducibility check, and clean git history
+
+### Phase 8 — FastAPI Backend
+- [ ] **REQ-08**: `api/__init__.py`, `api/schemas.py`, `api/main.py`, `tests/test_api.py`, and `verify_all.py --phase 8` checks
 
 ## Traceability
 
@@ -36,5 +39,6 @@
 | REQ-03 | Phase 3 | Complete |
 | REQ-04 | Phase 4 | Complete |
 | REQ-05 | Phase 5 | Complete |
-| REQ-06 | Phase 6 | Pending |
-| REQ-07 | Phase 7 | Pending |
+| REQ-06 | Phase 6 | Complete |
+| REQ-07 | Phase 7 | Complete |
+| REQ-08 | Phase 8 | Pending |

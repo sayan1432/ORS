@@ -2,7 +2,7 @@
 
 ## Overview
 
-End-to-end, leakage-safe binary classification pipeline for Kaggle's Water Potability dataset (`data/water_potability.csv`) built across 8 verified phases (Phases 0–7), gated by `scripts/verify_all.py`, Ralph loops, CodeRabbit reviews, and atomic per-phase git commits.
+End-to-end, leakage-safe binary classification pipeline for Kaggle's Water Potability dataset (`data/water_potability.csv`) built across 9 verified phases (Phases 0–8), gated by `scripts/verify_all.py`, Ralph loops, CodeRabbit reviews, and atomic per-phase git commits.
 
 ## Phases
 
@@ -12,8 +12,9 @@ End-to-end, leakage-safe binary classification pipeline for Kaggle's Water Potab
 - [x] **Phase 3: Pipelines, CV, Tuning** - `src/pipelines.py` with LR/DT/RF leakage-safe pipelines and 5-fold stratified F1 `GridSearchCV`
 - [x] **Phase 4: Evaluation and Feature Importance** - `src/evaluate.py` producing metrics, comparison table with dummy baseline, plots, and importances
 - [x] **Phase 5: Train Script, Sample Prediction, Saved Models** - `src/train.py`, `src/predict.py`, saved `models/*.joblib` and `models/model_metadata.json`
-- [ ] **Phase 6: Notebook** - `src/build_notebook.py` building and executing `notebooks/water_potability_analysis.ipynb`
-- [ ] **Phase 7: Tests, README, Final Gate** - `tests/test_pipeline.py`, `README.md`, fresh-run test, and Final Acceptance Gate
+- [x] **Phase 6: Notebook** - `src/build_notebook.py` building and executing `notebooks/water_potability_analysis.ipynb`
+- [x] **Phase 7: Tests, README, Final Gate** - `tests/test_pipeline.py`, `README.md`, fresh-run test, and Final Acceptance Gate
+- [ ] **Phase 8: FastAPI Backend** - `api/` prediction service (`schemas.py`, `main.py`) and `tests/test_api.py`
 
 ## Phase Details
 
@@ -102,7 +103,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 06-01: Implement `src/build_notebook.py` and execute notebook
+- [x] 06-01: Implement `src/build_notebook.py` and execute notebook
 
 ### Phase 7: Tests, README, Final Gate
 **Goal**: Add synthetic `pytest` test suite, complete `README.md` with programmatic metrics, pass fresh-run test and Final Acceptance Gate.
@@ -115,7 +116,19 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 07-01: Implement `tests/test_pipeline.py`, `README.md`, and run Final Acceptance Gate
+- [x] 07-01: Implement `tests/test_pipeline.py`, `README.md`, and run Final Acceptance Gate
+
+### Phase 8: FastAPI Backend
+**Goal**: Serve the trained water potability pipeline via a validated FastAPI backend (`api/schemas.py`, `api/main.py`) with `TestClient` tests (`tests/test_api.py`) and `verify_all.py --phase 8` checks.
+**Depends on**: Phase 7
+**Requirements**: [REQ-08]
+**Success Criteria**:
+  1. `GET /health`, `GET /model-info`, `POST /predict`, and `POST /predict-batch` behave according to spec with 422 validation and 503 if model missing
+  2. `tests/test_api.py` passes and `python scripts/verify_all.py --phase 8` exits 0
+**Plans**: 1 plan
+
+Plans:
+- [ ] 08-01: Implement `api/__init__.py`, `api/schemas.py`, `api/main.py`, `tests/test_api.py`, and extend `verify_all.py`
 
 ## Progress
 
@@ -127,5 +140,6 @@ Plans:
 | 3. Pipelines, CV, Tuning | 1/1 | Complete | 2026-12-09 |
 | 4. Evaluation and Feature Importance | 1/1 | Complete | 2026-12-09 |
 | 5. Train Script, Sample Prediction, Saved Models | 1/1 | Complete | 2026-12-09 |
-| 6. Notebook | 0/1 | Ready to plan | - |
-| 7. Tests, README, Final Gate | 0/1 | Not started | - |
+| 6. Notebook | 1/1 | Complete | 2026-12-09 |
+| 7. Tests, README, Final Gate | 1/1 | Complete | 2026-12-09 |
+| 8. FastAPI Backend | 0/1 | Ready to plan | - |

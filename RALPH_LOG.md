@@ -10,3 +10,5 @@ Tracks iterative verification runs (`python scripts/verify_all.py --phase N`) ac
 | 3 | 1 | None | - | - | PASS (7/7 checks) |
 | 4 | 1 | None | - | - | PASS (8/8 checks) |
 | 5 | 1 | None | - | - | PASS (10/10 checks) |
+| 6 | 1 | None | - | - | PASS (11/11 checks) |
+| 7 | 1 | None | - | - | PASS (14/14 checks) |
