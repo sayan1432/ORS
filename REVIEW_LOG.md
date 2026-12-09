@@ -6,3 +6,5 @@ Tracks independent review findings and triage decisions at the end of each phase
 |-------|----------|---------|----------|-----------------|
 | 0 | CodeRabbit CLI | Minor: Reject notebooks with no code cells in `scripts/verify_all.py` (P6) | Fixed | Added `code_cells == 0` guard in `check_p6` |
 | 0 | CodeRabbit CLI | Minor: Require comparison rows for all three expected models in `scripts/verify_all.py` (P4) | Fixed | Verified presence of `logistic_regression`, `decision_tree`, `random_forest`, and dummy baseline in `check_p4` |
+| 1 | CodeRabbit CLI | Major: Deduplicate rows after range normalization and target conversion in `src/data_utils.py` | Fixed | Moved `drop_duplicates()` after range normalization and target casting to prevent post-cleaning duplicates across splits |
+| 1 | CodeRabbit CLI | Minor: Convert infinite measurements (`+/-inf`) to NaN in `src/data_utils.py` | Fixed | Added `~np.isfinite(series)` check in `clean_data` so `+inf`/`-inf` become `np.nan` |

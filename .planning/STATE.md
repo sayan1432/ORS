@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-12-09)
 
 **Core value:** Zero data leakage, full reproducibility (`RANDOM_STATE = 42`), honest reporting of modest (~60–70%) real-world accuracy, and automated verification at every phase via `scripts/verify_all.py`.
-**Current focus:** Phase 1: Data Loading, Inspection, Cleaning
+**Current focus:** Phase 2: Visualization
 
 ## Current Position
 
-Phase: 1 of 7 (Data Loading, Inspection, Cleaning)
+Phase: 2 of 7 (Visualization)
 Plan: 0 of 1 in current phase
-Status: Ready to plan Phase 1
-Last activity: 2026-12-09 — Completed Phase 0 (scaffold, venv, verify_all.py, CodeRabbit review)
+Status: Ready to plan Phase 2
+Last activity: 2026-12-09 — Completed Phase 1 (config, data_utils, data/README, CodeRabbit review fixes)
 
-Progress: [█░░░░░░░░░] 12%
+Progress: [██░░░░░░░░] 25%
 
 ## Accumulated Context
 

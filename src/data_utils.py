@@ -87,28 +87,29 @@ def print_inspection(summary: dict[str, Any]) -> None:
 def clean_data(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Clean raw water data without replacing missing values.
 
-    Removes exact duplicate rows, converts physically invalid out-of-range
-    measurements to NaN, drops rows with missing target labels, and casts
-    Potability to integer. Missing feature values are intentionally preserved
-    so imputation only occurs inside cross-validated training pipelines.
+    Converts physically invalid or non-finite measurements to NaN, drops rows
+    with missing target labels, casts Potability to integer, and removes exact
+    duplicate rows after range normalization. Missing feature values are
+    intentionally preserved so imputation only occurs inside cross-validated
+    training pipelines.
     """
     cleaned = df.copy()
     initial_rows = len(cleaned)
-
-    cleaned = cleaned.drop_duplicates()
-    duplicates_removed = initial_rows - len(cleaned)
 
     out_of_range_counts: dict[str, int] = {}
     for col, (low, high) in VALID_RANGES.items():
         if col not in cleaned.columns:
             continue
-        mask = pd.Series(False, index=cleaned.index)
+        series = pd.to_numeric(cleaned[col], errors="coerce")
+        non_na = series.notna()
+        mask = non_na & ~np.isfinite(series)
         if low is not None:
-            mask = mask | (cleaned[col] < low)
+            mask = mask | (non_na & (series < low))
         if high is not None:
-            mask = mask | (cleaned[col] > high)
+            mask = mask | (non_na & (series > high))
         invalid_count = int(mask.sum())
         out_of_range_counts[col] = invalid_count
+        cleaned[col] = series
         if invalid_count > 0:
             cleaned.loc[mask, col] = np.nan
 
@@ -116,6 +117,10 @@ def clean_data(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
     cleaned = cleaned.dropna(subset=[TARGET_COLUMN]).copy()
     missing_target_dropped = before_target_drop - len(cleaned)
     cleaned[TARGET_COLUMN] = cleaned[TARGET_COLUMN].astype(int)
+
+    before_dedup = len(cleaned)
+    cleaned = cleaned.drop_duplicates().copy()
+    duplicates_removed = before_dedup - len(cleaned)
 
     log: dict[str, Any] = {
         "initial_rows": initial_rows,

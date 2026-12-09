@@ -6,7 +6,7 @@
 - [x] **REQ-00**: Project skeleton, `.venv`, `requirements.txt` (`>=` minimums), `water-potability` ipykernel, `.gitignore`, `.coderabbit.yaml`, `RALPH_LOG.md`, `REVIEW_LOG.md`, `scripts/verify_all.py`
 
 ### Phase 1 — Data Loading, Inspection, Cleaning
-- [ ] **REQ-01**: `src/config.py`, `src/data_utils.py` (no imputation), `data/README.md`, stratified 80/20 split (`RANDOM_STATE=42`)
+- [x] **REQ-01**: `src/config.py`, `src/data_utils.py` (no imputation), `data/README.md`, stratified 80/20 split (`RANDOM_STATE=42`)
 
 ### Phase 2 — Exploratory Visualization
 - [ ] **REQ-02**: `src/plots.py` generating 6 150-dpi EDA PNGs in `reports/figures/`
@@ -31,7 +31,7 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | REQ-00 | Phase 0 | Complete |
-| REQ-01 | Phase 1 | Pending |
+| REQ-01 | Phase 1 | Complete |
 | REQ-02 | Phase 2 | Pending |
 | REQ-03 | Phase 3 | Pending |
 | REQ-04 | Phase 4 | Pending |

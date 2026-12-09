@@ -7,7 +7,7 @@ End-to-end, leakage-safe binary classification pipeline for Kaggle's Water Potab
 ## Phases
 
 - [x] **Phase 0: Scaffold, Environment, Tooling** - Project layout, `.venv`, requirements, ipykernel, `.gitignore`, `.coderabbit.yaml`, `verify_all.py`
-- [ ] **Phase 1: Data Loading, Inspection, Cleaning** - `src/config.py`, `src/data_utils.py` (no imputation), `data/README.md`
+- [x] **Phase 1: Data Loading, Inspection, Cleaning** - `src/config.py`, `src/data_utils.py` (no imputation), `data/README.md`
 - [ ] **Phase 2: Visualization** - `src/plots.py` producing 6 EDA figures in `reports/figures/`
 - [ ] **Phase 3: Pipelines, CV, Tuning** - `src/pipelines.py` with LR/DT/RF leakage-safe pipelines and 5-fold stratified F1 `GridSearchCV`
 - [ ] **Phase 4: Evaluation and Feature Importance** - `src/evaluate.py` producing metrics, comparison table with dummy baseline, plots, and importances
@@ -40,7 +40,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 01-01: Implement `src/config.py`, `src/data_utils.py`, and `data/README.md`
+- [x] 01-01: Implement `src/config.py`, `src/data_utils.py`, and `data/README.md`
 
 ### Phase 2: Visualization
 **Goal**: Generate 6 clear 150-dpi exploratory data analysis PNGs in `reports/figures/`.
@@ -122,8 +122,8 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 0. Scaffold, Environment, Tooling | 1/1 | Complete | 2026-12-09 |
-| 1. Data Loading, Inspection, Cleaning | 0/1 | Ready to plan | - |
-| 2. Visualization | 0/1 | Not started | - |
+| 1. Data Loading, Inspection, Cleaning | 1/1 | Complete | 2026-12-09 |
+| 2. Visualization | 0/1 | Ready to plan | - |
 | 3. Pipelines, CV, Tuning | 0/1 | Not started | - |
 | 4. Evaluation and Feature Importance | 0/1 | Not started | - |
 | 5. Train Script, Sample Prediction, Saved Models | 0/1 | Not started | - |

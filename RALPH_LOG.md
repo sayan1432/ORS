@@ -5,3 +5,4 @@ Tracks iterative verification runs (`python scripts/verify_all.py --phase N`) ac
 | Phase | Iteration | Failing Check | Root Cause | Fix Applied | Outcome |
 |-------|-----------|---------------|------------|-------------|---------|
 | 0 | 1 | None | - | - | PASS (3/3 checks) |
+| 1 | 1 | None | - | - | PASS (5/5 checks) |
