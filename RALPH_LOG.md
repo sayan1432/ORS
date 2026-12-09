@@ -15,3 +15,4 @@ Tracks iterative verification runs (`python scripts/verify_all.py --phase N`) ac
 | 8 | 1 | None | - | - | PASS (17/17 checks) |
 | Final | 1 | P7.1 `test_clean_data_rejects_non_binary_target` | `_make_synthetic_water_df(n_rows=10)` indexed rows 12/15/17 out of bounds | Changed synthetic test helper call to `n_rows=20` in `tests/test_pipeline.py` | FAIL -> Fixed |
 | Final | 2 | None | - | - | PASS (17/17 checks, 17 pytest tests passed) |
+| Bugfix (root `/`) | 1 | None | - | - | PASS (17/17 checks, 18 pytest tests passed, live `/` -> `/docs` verified) |

@@ -30,6 +30,14 @@ def _skip_if_model_missing() -> None:
         pytest.skip("models/best_model.joblib not found; skipping API model test.")
 
 
+def test_root_redirects_to_docs() -> None:
+    """GET / returns a 3xx redirect whose Location ends with /docs."""
+    with TestClient(app) as client:
+        resp = client.get("/", follow_redirects=False)
+    assert 300 <= resp.status_code < 400
+    assert resp.headers["location"].endswith("/docs")
+
+
 def test_health_endpoint() -> None:
     """GET /health returns 200 with status and model_loaded flag."""
     with TestClient(app) as client:

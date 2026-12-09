@@ -12,7 +12,7 @@ import joblib
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 
 from api.schemas import (
     BatchPredictionRequest,
@@ -103,6 +103,12 @@ def _require_model(request: Request) -> Any:
             detail="Model not loaded. Train the model first with 'python -m src.train'.",
         )
     return model
+
+
+@app.get("/", include_in_schema=False)
+def root_redirect() -> RedirectResponse:
+    """Redirect the API root path to the interactive Swagger docs."""
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health", response_model=HealthResponse)
