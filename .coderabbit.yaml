@@ -1,0 +1,9 @@
+language: "en-US"
+reviews:
+  profile: "chill"
+  path_filters:
+    - "!data/**"
+    - "!models/**"
+    - "!reports/figures/**"
+    - "!*.ipynb"
+    - "!**/*.ipynb"

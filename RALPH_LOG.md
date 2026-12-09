@@ -1,0 +1,7 @@
+# RALPH Verification Loop Log
+
+Tracks iterative verification runs (`python scripts/verify_all.py --phase N`) across Phases 0–7.
+
+| Phase | Iteration | Failing Check | Root Cause | Fix Applied | Outcome |
+|-------|-----------|---------------|------------|-------------|---------|
+| 0 | 1 | None | - | - | PASS (3/3 checks) |

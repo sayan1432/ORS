@@ -1,0 +1,13 @@
+{
+  "mode": "yolo",
+  "granularity": "fine",
+  "parallelization": false,
+  "commit_docs": true,
+  "model_profile": "inherit",
+  "workflow": {
+    "research": false,
+    "plan_check": false,
+    "verifier": true,
+    "nyquist_validation": false
+  }
+}
