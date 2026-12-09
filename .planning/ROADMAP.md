@@ -8,7 +8,7 @@ End-to-end, leakage-safe binary classification pipeline for Kaggle's Water Potab
 
 - [x] **Phase 0: Scaffold, Environment, Tooling** - Project layout, `.venv`, requirements, ipykernel, `.gitignore`, `.coderabbit.yaml`, `verify_all.py`
 - [x] **Phase 1: Data Loading, Inspection, Cleaning** - `src/config.py`, `src/data_utils.py` (no imputation), `data/README.md`
-- [ ] **Phase 2: Visualization** - `src/plots.py` producing 6 EDA figures in `reports/figures/`
+- [x] **Phase 2: Visualization** - `src/plots.py` producing 6 EDA figures in `reports/figures/`
 - [ ] **Phase 3: Pipelines, CV, Tuning** - `src/pipelines.py` with LR/DT/RF leakage-safe pipelines and 5-fold stratified F1 `GridSearchCV`
 - [ ] **Phase 4: Evaluation and Feature Importance** - `src/evaluate.py` producing metrics, comparison table with dummy baseline, plots, and importances
 - [ ] **Phase 5: Train Script, Sample Prediction, Saved Models** - `src/train.py`, `src/predict.py`, saved `models/*.joblib` and `models/model_metadata.json`
@@ -52,7 +52,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 02-01: Implement `src/plots.py` and generate EDA visualizations
+- [x] 02-01: Implement `src/plots.py` and generate EDA visualizations
 
 ### Phase 3: Pipelines, CV, Tuning
 **Goal**: Build leakage-safe sklearn pipelines for Logistic Regression, Decision Tree, and Random Forest with baseline CV and 5-fold stratified F1 GridSearchCV.
@@ -123,8 +123,8 @@ Plans:
 |-------|----------------|--------|-----------|
 | 0. Scaffold, Environment, Tooling | 1/1 | Complete | 2026-12-09 |
 | 1. Data Loading, Inspection, Cleaning | 1/1 | Complete | 2026-12-09 |
-| 2. Visualization | 0/1 | Ready to plan | - |
-| 3. Pipelines, CV, Tuning | 0/1 | Not started | - |
+| 2. Visualization | 1/1 | Complete | 2026-12-09 |
+| 3. Pipelines, CV, Tuning | 0/1 | Ready to plan | - |
 | 4. Evaluation and Feature Importance | 0/1 | Not started | - |
 | 5. Train Script, Sample Prediction, Saved Models | 0/1 | Not started | - |
 | 6. Notebook | 0/1 | Not started | - |

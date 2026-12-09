@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-12-09)
 
 **Core value:** Zero data leakage, full reproducibility (`RANDOM_STATE = 42`), honest reporting of modest (~60–70%) real-world accuracy, and automated verification at every phase via `scripts/verify_all.py`.
-**Current focus:** Phase 2: Visualization
+**Current focus:** Phase 3: Pipelines, CV, Tuning
 
 ## Current Position
 
-Phase: 2 of 7 (Visualization)
+Phase: 3 of 7 (Pipelines, CV, Tuning)
 Plan: 0 of 1 in current phase
-Status: Ready to plan Phase 2
-Last activity: 2026-12-09 — Completed Phase 1 (config, data_utils, data/README, CodeRabbit review fixes)
+Status: Ready to plan Phase 3
+Last activity: 2026-12-09 — Completed Phase 2 (6 EDA plots generated and verified)
 
-Progress: [██░░░░░░░░] 25%
+Progress: [███░░░░░░░] 37%
 
 ## Accumulated Context
 

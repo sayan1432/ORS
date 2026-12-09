@@ -9,7 +9,7 @@
 - [x] **REQ-01**: `src/config.py`, `src/data_utils.py` (no imputation), `data/README.md`, stratified 80/20 split (`RANDOM_STATE=42`)
 
 ### Phase 2 — Exploratory Visualization
-- [ ] **REQ-02**: `src/plots.py` generating 6 150-dpi EDA PNGs in `reports/figures/`
+- [x] **REQ-02**: `src/plots.py` generating 6 150-dpi EDA PNGs in `reports/figures/`
 
 ### Phase 3 — Pipelines, CV, Tuning
 - [ ] **REQ-03**: `src/pipelines.py` with LR/DT/RF leakage-safe pipelines, param grids, baseline CV, and `GridSearchCV` (`scoring="f1"`, 5-fold stratified CV)
@@ -32,7 +32,7 @@
 |-------------|-------|--------|
 | REQ-00 | Phase 0 | Complete |
 | REQ-01 | Phase 1 | Complete |
-| REQ-02 | Phase 2 | Pending |
+| REQ-02 | Phase 2 | Complete |
 | REQ-03 | Phase 3 | Pending |
 | REQ-04 | Phase 4 | Pending |
 | REQ-05 | Phase 5 | Pending |
