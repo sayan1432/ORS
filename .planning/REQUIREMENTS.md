@@ -27,7 +27,7 @@
 - [x] **REQ-07**: `tests/test_pipeline.py` (synthetic DataFrames), `README.md` with programmatic metrics, fresh-run reproducibility check, and clean git history
 
 ### Phase 8 — FastAPI Backend
-- [ ] **REQ-08**: `api/__init__.py`, `api/schemas.py`, `api/main.py`, `tests/test_api.py`, and `verify_all.py --phase 8` checks
+- [x] **REQ-08**: `api/__init__.py`, `api/schemas.py`, `api/main.py`, `tests/test_api.py`, and `verify_all.py --phase 8` checks
 
 ## Traceability
 
@@ -41,4 +41,4 @@
 | REQ-05 | Phase 5 | Complete |
 | REQ-06 | Phase 6 | Complete |
 | REQ-07 | Phase 7 | Complete |
-| REQ-08 | Phase 8 | Pending |
+| REQ-08 | Phase 8 | Complete |

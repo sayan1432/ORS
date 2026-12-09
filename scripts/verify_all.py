@@ -477,6 +477,62 @@ def check_p7() -> list[bool]:
     return results
 
 
+def check_p8() -> list[bool]:
+    """Run Phase 8 checks: FastAPI module imports, API tests, and Disclaimer output."""
+    results: list[bool] = []
+
+    def _api_imports() -> tuple[bool, str]:
+        import api.main  # noqa: F401
+        from api.schemas import PredictionResponse, WaterSample  # noqa: F401
+
+        return True, "api.main and api.schemas imported cleanly"
+
+    def _api_tests() -> tuple[bool, str]:
+        proc = subprocess.run(
+            [sys.executable, "-m", "pytest", "-q", "tests/test_api.py"],
+            cwd=str(PROJECT_ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0:
+            return False, f"test_api.py failed:\n{proc.stdout}\n{proc.stderr}"
+        summary = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else "passed"
+        return True, summary
+
+    def _api_predict_disclaimer() -> tuple[bool, str]:
+        from fastapi.testclient import TestClient
+        from api.main import app
+
+        sample = {
+            "ph": 7.2,
+            "Hardness": 195.0,
+            "Solids": 20000.0,
+            "Chloramines": 7.0,
+            "Sulfate": 330.0,
+            "Conductivity": 420.0,
+            "Organic_carbon": 14.0,
+            "Trihalomethanes": 66.0,
+            "Turbidity": 4.0,
+        }
+        with TestClient(app) as client:
+            health = client.get("/health")
+            if health.status_code != 200:
+                return False, f"/health returned {health.status_code}"
+            resp = client.post("/predict", json=sample)
+        if resp.status_code != 200:
+            return False, f"/predict returned {resp.status_code}: {resp.text}"
+        body = resp.json()
+        if "Disclaimer" not in body.get("disclaimer", ""):
+            return False, f"/predict disclaimer missing: {body}"
+        return True, f"/predict 200 OK (prediction={body['prediction']})"
+
+    record_check(results, "P8.1 FastAPI api modules importable", _api_imports)
+    record_check(results, "P8.2 tests/test_api.py passes", _api_tests)
+    record_check(results, "P8.3 FastAPI /predict returns Disclaimer", _api_predict_disclaimer)
+    return results
+
+
 PHASE_CHECKS: list[Callable[[], list[bool]]] = [
     check_p0,
     check_p1,
@@ -486,18 +542,19 @@ PHASE_CHECKS: list[Callable[[], list[bool]]] = [
     check_p5,
     check_p6,
     check_p7,
+    check_p8,
 ]
 
 
 def parse_args() -> argparse.Namespace:
     """Parse CLI arguments."""
-    parser = argparse.ArgumentParser(description="Verify Water Quality project phases 0-7.")
+    parser = argparse.ArgumentParser(description="Verify Water Quality project phases 0-8.")
     parser.add_argument(
         "--phase",
         type=int,
-        default=7,
-        choices=range(0, 8),
-        help="Highest phase to verify (runs checks for 0..N, default 7).",
+        default=8,
+        choices=range(0, 9),
+        help="Highest phase to verify (runs checks for 0..N, default 8).",
     )
     return parser.parse_args()
 

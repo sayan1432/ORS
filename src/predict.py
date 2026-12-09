@@ -16,11 +16,13 @@ from src.config import DISCLAIMER_TEXT, FEATURE_COLUMNS, MODELS_DIR
 def predict_sample(
     sample: dict[str, float | int | None],
     model_path: Path | str | None = None,
+    model: Any | None = None,
 ) -> dict[str, Any]:
     """Predict water potability for a single sample dictionary.
 
     Unknown keys raise ValueError. None or omitted feature values are converted
     to NaN so the saved sklearn Pipeline imputer handles them consistently.
+    When an already-loaded ``model`` is provided, disk loading is skipped.
     """
     unknown_keys = sorted(set(sample.keys()) - set(FEATURE_COLUMNS))
     if unknown_keys:
@@ -36,20 +38,24 @@ def predict_sample(
         else:
             row[col] = float(val)
 
-    resolved_path = (
-        Path(model_path) if model_path is not None else MODELS_DIR / "best_model.joblib"
-    )
-    if not resolved_path.is_file():
-        raise FileNotFoundError(
-            f"Model file not found at '{resolved_path}'. Run 'python -m src.train' first."
+    loaded_model = model
+    if loaded_model is None:
+        resolved_path = (
+            Path(model_path)
+            if model_path is not None
+            else MODELS_DIR / "best_model.joblib"
         )
+        if not resolved_path.is_file():
+            raise FileNotFoundError(
+                f"Model file not found at '{resolved_path}'. Run 'python -m src.train' first."
+            )
+        loaded_model = joblib.load(resolved_path)
 
-    model = joblib.load(resolved_path)
     features_df = pd.DataFrame([row], columns=FEATURE_COLUMNS)
 
-    prediction = int(model.predict(features_df)[0])
-    if hasattr(model, "predict_proba"):
-        prob_potable = float(model.predict_proba(features_df)[0, 1])
+    prediction = int(loaded_model.predict(features_df)[0])
+    if hasattr(loaded_model, "predict_proba"):
+        prob_potable = float(loaded_model.predict_proba(features_df)[0, 1])
     else:
         prob_potable = float(prediction)
 

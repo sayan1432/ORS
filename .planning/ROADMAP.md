@@ -14,7 +14,7 @@ End-to-end, leakage-safe binary classification pipeline for Kaggle's Water Potab
 - [x] **Phase 5: Train Script, Sample Prediction, Saved Models** - `src/train.py`, `src/predict.py`, saved `models/*.joblib` and `models/model_metadata.json`
 - [x] **Phase 6: Notebook** - `src/build_notebook.py` building and executing `notebooks/water_potability_analysis.ipynb`
 - [x] **Phase 7: Tests, README, Final Gate** - `tests/test_pipeline.py`, `README.md`, fresh-run test, and Final Acceptance Gate
-- [ ] **Phase 8: FastAPI Backend** - `api/` prediction service (`schemas.py`, `main.py`) and `tests/test_api.py`
+- [x] **Phase 8: FastAPI Backend** - `api/` prediction service (`schemas.py`, `main.py`) and `tests/test_api.py`
 
 ## Phase Details
 
@@ -128,7 +128,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 08-01: Implement `api/__init__.py`, `api/schemas.py`, `api/main.py`, `tests/test_api.py`, and extend `verify_all.py`
+- [x] 08-01: Implement `api/__init__.py`, `api/schemas.py`, `api/main.py`, `tests/test_api.py`, and extend `verify_all.py`
 
 ## Progress
 
@@ -142,4 +142,4 @@ Plans:
 | 5. Train Script, Sample Prediction, Saved Models | 1/1 | Complete | 2026-12-09 |
 | 6. Notebook | 1/1 | Complete | 2026-12-09 |
 | 7. Tests, README, Final Gate | 1/1 | Complete | 2026-12-09 |
-| 8. FastAPI Backend | 0/1 | Ready to plan | - |
+| 8. FastAPI Backend | 1/1 | Complete | 2026-12-09 |

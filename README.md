@@ -42,6 +42,10 @@ ORS/
 │   ├── train.py
 │   ├── predict.py
 │   └── build_notebook.py
+├── api/
+│   ├── __init__.py
+│   ├── main.py                  # FastAPI service (/health, /model-info, /predict, /predict-batch)
+│   └── schemas.py               # Pydantic validation schemas
 ├── models/                      # Saved .joblib pipelines and model_metadata.json
 ├── reports/
 │   ├── figures/                 # 150-dpi EDA & evaluation PNGs
@@ -50,6 +54,7 @@ ORS/
 │   └── feature_importance.csv
 └── tests/
     ├── __init__.py
+    ├── test_api.py
     └── test_pipeline.py
 ```
 
@@ -87,7 +92,47 @@ jupyter notebook notebooks/water_potability_analysis.ipynb
 
 # Run tests and automated verification
 pytest -q
-python scripts/verify_all.py --phase 7
+python scripts/verify_all.py --phase 8
+
+# Start the FastAPI prediction server (interactive docs at http://127.0.0.1:8000/docs)
+uvicorn api.main:app --reload
+```
+
+## API
+
+The FastAPI service in [api/main.py](api/main.py) loads `models/best_model.joblib` and `models/model_metadata.json` once at startup via `lifespan` and reuses `src/predict.py` inference logic (returning HTTP `503` if artifacts are missing, and HTTP `422` for out-of-range or unknown inputs).
+
+- **Start server:** `uvicorn api.main:app --reload`
+- **Swagger UI:** `http://127.0.0.1:8000/docs`
+- **CORS:** Configured via `ORS_CORS_ORIGINS` (comma-separated, defaults to `http://localhost`).
+- **Endpoints:** `GET /health`, `GET /model-info`, `POST /predict`, `POST /predict-batch` (1–100 samples).
+
+### `curl` Example
+
+```bash
+curl -X POST "http://127.0.0.1:8000/predict" \
+  -H "Content-Type: application/json" \
+  -d '{"ph": 7.2, "Hardness": 195.0, "Solids": 20000.0, "Chloramines": 7.0, "Sulfate": 330.0, "Conductivity": 420.0, "Organic_carbon": 14.0, "Trihalomethanes": 66.0, "Turbidity": 4.0}'
+```
+
+### Python `requests` Example
+
+```python
+import requests
+
+payload = {
+    "ph": None,
+    "Hardness": 195.0,
+    "Solids": 20000.0,
+    "Chloramines": 7.0,
+    "Sulfate": None,
+    "Conductivity": 420.0,
+    "Organic_carbon": 14.0,
+    "Trihalomethanes": 66.0,
+    "Turbidity": 4.0,
+}
+resp = requests.post("http://127.0.0.1:8000/predict", json=payload, timeout=10)
+print(resp.status_code, resp.json())
 ```
 
 ## Workflow tools used
