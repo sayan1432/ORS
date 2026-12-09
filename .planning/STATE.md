@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-12-09)
 
 **Core value:** Zero data leakage, full reproducibility (`RANDOM_STATE = 42`), honest reporting of modest (~60–70%) real-world accuracy, and automated verification at every phase via `scripts/verify_all.py`.
-**Current focus:** Phase 5: Train Script, Sample Prediction, Saved Models
+**Current focus:** Phase 6: Notebook
 
 ## Current Position
 
-Phase: 5 of 7 (Train Script, Sample Prediction, Saved Models)
+Phase: 6 of 7 (Notebook)
 Plan: 0 of 1 in current phase
-Status: Ready to plan Phase 5
-Last activity: 2026-12-09 — Completed Phase 4 (evaluation reports, metrics.json, importance plots)
+Status: Ready to plan Phase 6
+Last activity: 2026-12-09 — Completed Phase 5 (train.py, predict.py, saved joblib models)
 
-Progress: [█████░░░░░] 62%
+Progress: [██████░░░░] 75%
 
 ## Accumulated Context
 

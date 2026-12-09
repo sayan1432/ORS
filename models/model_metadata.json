@@ -1,0 +1,111 @@
+{
+  "best_model": "random_forest",
+  "best_cv_f1": 0.553979,
+  "best_params": {
+    "model__max_depth": 20,
+    "model__min_samples_leaf": 3,
+    "model__n_estimators": 400
+  },
+  "feature_order": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "trained_at_utc": "2026-12-09T06:13:16.690370+00:00",
+  "sklearn_version": "1.9.1",
+  "random_state": 42,
+  "test_metrics": {
+    "accuracy": 0.653963,
+    "precision": 0.568075,
+    "recall": 0.472656,
+    "f1": 0.515991,
+    "roc_auc": 0.662998,
+    "confusion_matrix": [
+      [
+        308,
+        92
+      ],
+      [
+        135,
+        121
+      ]
+    ]
+  },
+  "all_test_metrics": {
+    "logistic_regression": {
+      "accuracy": 0.530488,
+      "precision": 0.421687,
+      "recall": 0.546875,
+      "f1": 0.47619,
+      "roc_auc": 0.548789,
+      "confusion_matrix": [
+        [
+          208,
+          192
+        ],
+        [
+          116,
+          140
+        ]
+      ]
+    },
+    "decision_tree": {
+      "accuracy": 0.60061,
+      "precision": 0.490132,
+      "recall": 0.582031,
+      "f1": 0.532143,
+      "roc_auc": 0.629746,
+      "confusion_matrix": [
+        [
+          245,
+          155
+        ],
+        [
+          107,
+          149
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 0.653963,
+      "precision": 0.568075,
+      "recall": 0.472656,
+      "f1": 0.515991,
+      "roc_auc": 0.662998,
+      "confusion_matrix": [
+        [
+          308,
+          92
+        ],
+        [
+          135,
+          121
+        ]
+      ]
+    },
+    "dummy_most_frequent": {
+      "accuracy": 0.609756,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "confusion_matrix": [
+        [
+          400,
+          0
+        ],
+        [
+          256,
+          0
+        ]
+      ]
+    }
+  },
+  "disclaimer": "Disclaimer: This is an educational model and NOT a substitute for official laboratory water testing."
+}

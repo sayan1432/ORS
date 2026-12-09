@@ -18,7 +18,7 @@
 - [x] **REQ-04**: `src/evaluate.py` generating `reports/model_comparison.csv` (+ `DummyClassifier`), `reports/metrics.json`, `reports/feature_importance.csv`, confusion matrices, ROC curves, and permutation importance
 
 ### Phase 5 — Train Script, Sample Prediction, Saved Models
-- [ ] **REQ-05**: `src/train.py` and `src/predict.py` saving `models/*.joblib` and `models/model_metadata.json`, CLI `--demo` with disclaimer and missing-value handling
+- [x] **REQ-05**: `src/train.py` and `src/predict.py` saving `models/*.joblib` and `models/model_metadata.json`, CLI `--demo` with disclaimer and missing-value handling
 
 ### Phase 6 — Notebook
 - [ ] **REQ-06**: `src/build_notebook.py` building and executing `notebooks/water_potability_analysis.ipynb` with 15+ markdown sections, zero errors, dynamic f-strings, limitations, references
@@ -35,6 +35,6 @@
 | REQ-02 | Phase 2 | Complete |
 | REQ-03 | Phase 3 | Complete |
 | REQ-04 | Phase 4 | Complete |
-| REQ-05 | Phase 5 | Pending |
+| REQ-05 | Phase 5 | Complete |
 | REQ-06 | Phase 6 | Pending |
 | REQ-07 | Phase 7 | Pending |
