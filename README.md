@@ -6,6 +6,8 @@
 
 A reproducible, leakage-free binary classification project predicting water potability (`0` = Non-potable, `1` = Potable) from nine physicochemical water measurements. Every preprocessing step (`SimpleImputer`, `StandardScaler`) is encapsulated inside `sklearn.pipeline.Pipeline` objects fitted strictly on training folds, with `RANDOM_STATE = 42` throughout.
 
+## Live link -> https://ors-water-probability.onrender.com
+
 ## Dataset
 
 - **Source:** Kaggle *Water Potability* (`data/water_potability.csv`, 3276 cleaned rows: 2620 train / 656 test; see [data/README.md](data/README.md)).
