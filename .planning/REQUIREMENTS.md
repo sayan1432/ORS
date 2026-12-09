@@ -12,7 +12,7 @@
 - [x] **REQ-02**: `src/plots.py` generating 6 150-dpi EDA PNGs in `reports/figures/`
 
 ### Phase 3 — Pipelines, CV, Tuning
-- [ ] **REQ-03**: `src/pipelines.py` with LR/DT/RF leakage-safe pipelines, param grids, baseline CV, and `GridSearchCV` (`scoring="f1"`, 5-fold stratified CV)
+- [x] **REQ-03**: `src/pipelines.py` with LR/DT/RF leakage-safe pipelines, param grids, baseline CV, and `GridSearchCV` (`scoring="f1"`, 5-fold stratified CV)
 
 ### Phase 4 — Evaluation & Feature Importance
 - [ ] **REQ-04**: `src/evaluate.py` generating `reports/model_comparison.csv` (+ `DummyClassifier`), `reports/metrics.json`, `reports/feature_importance.csv`, confusion matrices, ROC curves, and permutation importance
@@ -33,7 +33,7 @@
 | REQ-00 | Phase 0 | Complete |
 | REQ-01 | Phase 1 | Complete |
 | REQ-02 | Phase 2 | Complete |
-| REQ-03 | Phase 3 | Pending |
+| REQ-03 | Phase 3 | Complete |
 | REQ-04 | Phase 4 | Pending |
 | REQ-05 | Phase 5 | Pending |
 | REQ-06 | Phase 6 | Pending |
